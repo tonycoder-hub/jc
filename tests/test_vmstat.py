@@ -36,6 +36,12 @@ class MyTests(unittest.TestCase):
     with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/generic/vmstat-extra-wide.out'), 'r', encoding='utf-8') as f:
         generic_vmstat_extra_wide = f.read()
 
+    with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/debian13/vmstat-t.out'), 'r', encoding='utf-8') as f:
+        debian13_vmstat_t = f.read()
+
+    with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/debian13/vmstat-awt.out'), 'r', encoding='utf-8') as f:
+        debian13_vmstat_awt = f.read()
+
     # output
     with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/centos-7.7/vmstat.json'), 'r', encoding='utf-8') as f:
         centos_7_7_vmstat_json = json.loads(f.read())
@@ -63,6 +69,12 @@ class MyTests(unittest.TestCase):
 
     with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/generic/vmstat-extra-wide.json'), 'r', encoding='utf-8') as f:
         generic_vmstat_extra_wide_json = json.loads(f.read())
+
+    with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/debian13/vmstat-t.json'), 'r', encoding='utf-8') as f:
+        debian13_vmstat_t_json = json.loads(f.read())
+
+    with open(os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/debian13/vmstat-awt.json'), 'r', encoding='utf-8') as f:
+        debian13_vmstat_awt_json = json.loads(f.read())
 
 
     def test_vmstat_nodata(self):
@@ -124,6 +136,18 @@ class MyTests(unittest.TestCase):
         Test 'vmstat -w' with wider output
         """
         self.assertEqual(jc.parsers.vmstat.parse(self.generic_vmstat_extra_wide, quiet=True), self.generic_vmstat_extra_wide_json)
+
+    def test_vmstat_t_debian13(self):
+        """
+        Test 'vmstat -t' on Debian 13 (procps-ng 4.0.4 adds a 'gu' cpu column)
+        """
+        self.assertEqual(jc.parsers.vmstat.parse(self.debian13_vmstat_t, quiet=True), self.debian13_vmstat_t_json)
+
+    def test_vmstat_awt_debian13(self):
+        """
+        Test 'vmstat -awt' on Debian 13 (procps-ng 4.0.4 adds a 'gu' cpu column)
+        """
+        self.assertEqual(jc.parsers.vmstat.parse(self.debian13_vmstat_awt, quiet=True), self.debian13_vmstat_awt_json)
 
 
 if __name__ == '__main__':

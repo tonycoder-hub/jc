@@ -216,7 +216,9 @@ def parse(data, raw=False, quiet=False, ignore_exceptions=False):
 
             # line parsing
             if procs:
-                line_list = line.strip().split(maxsplit=17)
+                # procps-ng 4.x adds a 'gu' (guest) cpu column, so the
+                # timestamp is taken from the end of the line
+                line_list = line.strip().split()
 
                 output_line = {
                     'runnable_procs': line_list[0],
@@ -238,7 +240,7 @@ def parse(data, raw=False, quiet=False, ignore_exceptions=False):
                     'idle_time': line_list[14],
                     'io_wait_time': line_list[15],
                     'stolen_time': line_list[16],
-                    'timestamp': line_list[17] if tstamp else None,
+                    'timestamp': ' '.join(line_list[-2:]) if tstamp else None,
                     'timezone': tz or None
                 }
 
